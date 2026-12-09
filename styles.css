@@ -297,6 +297,7 @@ h1 .tagline {
 #about,
 #instruments,
 #philosophy,
+#gallery,
 #contact {
   scroll-margin-top: 6.5rem;
 }
@@ -536,6 +537,115 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.gallery-item {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.gallery-wide {
+  grid-column: span 3;
+}
+
+.gallery-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.gallery-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery-white .gallery-open {
+  background: #ffffff;
+}
+
+.gallery-item figcaption {
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.lightbox {
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 94vh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-deep);
+  color: var(--ink);
+}
+
+.lightbox::backdrop {
+  background: rgba(8, 18, 20, 0.82);
+}
+
+.lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 96vw;
+  max-height: 82vh;
+  margin-inline: auto;
+}
+
+.lightbox-caption {
+  padding: 0.6rem 1rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(21, 34, 38, 0.85);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .gallery-item,
+  .gallery-wide {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 560px) {
+  .gallery-item,
+  .gallery-wide {
+    grid-column: span 6;
   }
 }
 

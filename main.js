@@ -118,3 +118,50 @@
     document.documentElement.classList.remove("lang-pending");
   }
 })();
+
+(function ()
+{
+  var dialog = document.getElementById("lightbox");
+
+  if (!dialog || typeof dialog.showModal !== "function")
+  {
+    return;
+  }
+
+  var big = dialog.querySelector("img");
+  var caption = dialog.querySelector(".lightbox-caption");
+  var closeBtn = dialog.querySelector(".lightbox-close");
+
+  document.addEventListener("click", function (event)
+  {
+    var btn = event.target.closest(".gallery-open");
+
+    if (!btn)
+    {
+      return;
+    }
+
+    var thumb = btn.querySelector("img");
+    big.src = btn.getAttribute("data-full");
+    big.alt = thumb ? thumb.getAttribute("alt") : "";
+
+    var figure = btn.closest("figure");
+    var cap = figure ? figure.querySelector("figcaption") : null;
+    caption.textContent = cap ? cap.textContent : "";
+
+    dialog.showModal();
+  });
+
+  closeBtn.addEventListener("click", function ()
+  {
+    dialog.close();
+  });
+
+  dialog.addEventListener("click", function (event)
+  {
+    if (event.target === dialog)
+    {
+      dialog.close();
+    }
+  });
+})();
