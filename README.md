@@ -31,10 +31,10 @@ These strings are the same in both languages, so they are ordinary HTML, not tra
 
 - the company name InspeCore and the instrument names (iUT-1, iEMAT-1, iUD-1, iUD-3, iUCI-1, iEA-1)
 - the philosophy labels AI-Driven, Touch-Experience, and Smart-Automation
-- people’s names, phone numbers, `inspecore@gmail.com`, and InspeCore.com
+- people’s names, phone numbers, `sales@inspecore.com`, and InspeCore.com
 - the footer line `© 2026 InspeCore`
 
-Contacts on the page come from the company booklet: three named roles with phone numbers, `inspecore@gmail.com`, and InspeCore.com. The booklet does not give a street address, so the location line stays Dnipro, Ukraine.
+Contacts on the page come from the company booklet: three named roles with phone numbers, `sales@inspecore.com`, and InspeCore.com. The booklet does not give a street address, so the location line stays Dnipro, Ukraine.
 
 ## Images
 
